@@ -182,6 +182,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Create agent activity for email sending
       await storage.createAgentActivity({
+        ideaId: null,
         agentType: 'sales',
         action: 'send_email',
         thinking: `Composing and sending email to ${to}...`,
@@ -203,6 +204,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const result = await sendInvestorEmail(email, pitch);
 
       await storage.createAgentActivity({
+        ideaId: null,
         agentType: 'sales',
         action: 'send_investor_email',
         thinking: `Crafting personalized investor pitch email...`,
@@ -224,6 +226,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const results = await sendOutreachEmails(contacts, product);
 
       await storage.createAgentActivity({
+        ideaId: null,
         agentType: 'sales',
         action: 'send_outreach_campaign',
         thinking: `Sending personalized outreach emails to ${contacts.length} prospects...`,
@@ -246,6 +249,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const response = await techLeadAgent.generateCode(specification);
 
       await storage.createAgentActivity({
+        ideaId: null,
         agentType: 'tech-lead',
         action: 'generate_code',
         thinking: `Analyzing requirements and generating code...`,

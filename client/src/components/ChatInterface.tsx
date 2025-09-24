@@ -146,20 +146,22 @@ export default function ChatInterface({ onClose }: ChatInterfaceProps) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50" data-testid="overlay-chat">
-      <div className="fixed right-0 top-0 h-full w-full max-w-2xl bg-card border-l border-border shadow-2xl">
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-md z-50" data-testid="overlay-chat">
+      <div className="fixed right-0 top-0 h-full w-full max-w-3xl bg-gradient-to-br from-slate-900/95 to-slate-800/95 border-l border-slate-700 shadow-2xl backdrop-blur-xl">
         <div className="flex flex-col h-full">
           {/* Chat Header */}
-          <div className="flex items-center justify-between p-6 border-b border-border">
+          <div className="flex items-center justify-between p-8 border-b border-slate-700 bg-slate-900/50">
             <div>
-              <h3 className="text-lg font-semibold" data-testid="text-chat-title">Agent Chat</h3>
-              <p className="text-sm text-muted-foreground">Talk to your AI workforce</p>
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent" data-testid="text-chat-title">
+                Neural Link Active
+              </h3>
+              <p className="text-slate-400 font-medium">Direct connection to AI workforce</p>
             </div>
             <Button
               onClick={onClose}
               variant="ghost"
               size="sm"
-              className="text-muted-foreground hover:text-foreground"
+              className="text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl p-3"
               data-testid="button-close-chat"
             >
               <i className="fas fa-times text-xl"></i>
@@ -167,23 +169,35 @@ export default function ChatInterface({ onClose }: ChatInterfaceProps) {
           </div>
 
           {/* Chat Messages */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-4" data-testid="container-chat-messages">
+          <div className="flex-1 overflow-y-auto p-8 space-y-6 neural-grid" data-testid="container-chat-messages">
             {isLoading ? (
-              <div className="text-center text-muted-foreground">Loading messages...</div>
+              <div className="text-center text-slate-400 py-12">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <i className="fas fa-spinner fa-spin text-white"></i>
+                </div>
+                Initializing neural connection...
+              </div>
             ) : (
               <>
                 {/* Welcome Message */}
-                <div className="flex items-start space-x-3">
-                  <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
-                    <i className="fas fa-brain text-white text-sm"></i>
+                <div className="flex items-start space-x-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <i className="fas fa-brain text-white"></i>
                   </div>
                   <div className="flex-1">
-                    <Card className="bg-muted">
-                      <CardContent className="p-3">
-                        <p className="font-medium text-sm mb-1">Orchestrator Agent</p>
-                        <p className="text-sm">
-                          Hello! I'm your AI Agent Coordinator. I manage and delegate tasks to our specialized team. 
-                          What would you like to accomplish today?
+                    <Card className="bg-gradient-to-r from-slate-800/80 to-slate-700/80 border-slate-600 backdrop-blur-xl">
+                      <CardContent className="p-6">
+                        <div className="flex items-center space-x-2 mb-3">
+                          <p className="font-bold text-blue-400">Neural Orchestrator</p>
+                          <div className="flex space-x-1">
+                            {[...Array(3)].map((_, i) => (
+                              <div key={i} className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse" style={{ animationDelay: `${i * 200}ms` }} />
+                            ))}
+                          </div>
+                        </div>
+                        <p className="text-slate-200 leading-relaxed">
+                          🧠 <strong>Diffuer A.I.R</strong> neural link established. I coordinate our specialized AI workforce. 
+                          Ready to transform your ideas into reality. What shall we create today?
                         </p>
                       </CardContent>
                     </Card>
@@ -191,7 +205,7 @@ export default function ChatInterface({ onClose }: ChatInterfaceProps) {
                 </div>
 
                 {/* Chat Messages */}
-                {messages?.map((msg: ChatMessage) => (
+                {(messages as ChatMessage[])?.map((msg: ChatMessage) => (
                   <div key={msg.id} className={`flex items-start space-x-3 ${!msg.agentType ? 'justify-end' : ''}`}>
                     {msg.agentType && (
                       <div className={`w-8 h-8 bg-${getAgentColor(msg.agentType)} rounded-full flex items-center justify-center flex-shrink-0`}>
@@ -210,7 +224,7 @@ export default function ChatInterface({ onClose }: ChatInterfaceProps) {
                           <p className={`text-sm ${!msg.agentType ? 'text-primary-foreground' : ''}`}>
                             {msg.message}
                           </p>
-                          {renderThinkingProcess(msg.thinking)}
+                          {renderThinkingProcess(msg.thinking || null)}
                         </CardContent>
                       </Card>
                     </div>

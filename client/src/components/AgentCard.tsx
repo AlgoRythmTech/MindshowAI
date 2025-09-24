@@ -93,28 +93,37 @@ export default function AgentCard({ name, type, description, icon, color, status
   }[status] || "gray-500";
 
   return (
-    <Card className={`floating-card ${isActive ? 'agent-status-active' : ''}`} data-testid={`card-agent-${type}`}>
+    <Card className={`group bg-slate-900/70 border-slate-700 hover:border-${color} transition-all duration-500 hover:shadow-2xl hover:shadow-${color}/20 backdrop-blur-xl ${isActive ? 'shadow-lg shadow-' + color + '/30 border-' + color : ''}`} data-testid={`card-agent-${type}`}>
       <CardContent className="p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="font-semibold text-white" data-testid={`text-agent-name-${type}`}>{name}</h3>
-          <div className="flex items-center space-x-2">
-            <div className={`w-2 h-2 bg-${statusColor} rounded-full agent-pulse`}></div>
-            <span className={`text-xs text-${statusColor} capitalize`} data-testid={`text-agent-status-${type}`}>
-              {status}
-            </span>
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center space-x-3">
+            <div className={`w-12 h-12 bg-gradient-to-br from-${color} to-${color}/70 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+              <i className={`${icon} text-white text-lg`}></i>
+            </div>
+            <div>
+              <h3 className="font-bold text-white text-lg" data-testid={`text-agent-name-${type}`}>{name}</h3>
+              <div className="flex items-center space-x-2">
+                <div className={`w-2 h-2 bg-${statusColor} rounded-full animate-pulse`}></div>
+                <span className={`text-xs text-${statusColor} capitalize font-medium`} data-testid={`text-agent-status-${type}`}>
+                  {status}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
         
-        <p className="text-sm text-muted-foreground mb-4" data-testid={`text-agent-description-${type}`}>
+        <p className="text-sm text-slate-300 mb-6 leading-relaxed" data-testid={`text-agent-description-${type}`}>
           {description}
         </p>
         
-        <div className={`thinking-bubble bg-${color}/20 border border-${color}/30 rounded-lg p-3`}>
-          <div className="flex items-center space-x-2">
-            <div className="typing-indicator">
-              <i className={`${icon} text-${color}`}></i>
+        <div className={`bg-${color}/10 border border-${color}/30 rounded-xl p-4 group-hover:bg-${color}/20 transition-colors duration-300`}>
+          <div className="flex items-center space-x-3">
+            <div className="flex space-x-1">
+              {[...Array(3)].map((_, i) => (
+                <div key={i} className={`w-1.5 h-1.5 bg-${color} rounded-full animate-pulse`} style={{ animationDelay: `${i * 200}ms` }} />
+              ))}
             </div>
-            <span className={`text-xs text-${color}`} data-testid={`text-agent-thinking-${type}`}>
+            <span className={`text-sm text-${color} font-medium`} data-testid={`text-agent-thinking-${type}`}>
               {currentMessage}
             </span>
           </div>

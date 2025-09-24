@@ -91,40 +91,65 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950/50 to-slate-950 relative">
+      {/* Background Effects */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse delay-1000" />
+      </div>
+      
       {/* Header */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <h1 className="text-2xl font-bold gradient-text">AXIIS</h1>
-            <div className="hidden md:flex items-center space-x-2 bg-muted rounded-full px-3 py-1">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-              <span className="text-sm text-muted-foreground">{agents.length} Agents Active</span>
+      <header className="relative z-50 border-b border-slate-800 bg-slate-900/80 backdrop-blur-xl sticky top-0">
+        <div className="max-w-7xl mx-auto px-6 py-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-6">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+                  <i className="fas fa-brain text-white text-lg"></i>
+                </div>
+                <div>
+                  <h1 className="text-2xl font-black bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+                    Diffuer A.I.R
+                  </h1>
+                  <div className="text-xs text-slate-400 font-light tracking-widest">REALITY INTERFACE</div>
+                </div>
+              </div>
+              <div className="hidden lg:flex items-center space-x-4 bg-slate-800/50 rounded-2xl px-4 py-2 border border-slate-700">
+                <div className="flex -space-x-1">
+                  {[...Array(3)].map((_, i) => (
+                    <div key={i} className={`w-3 h-3 rounded-full animate-pulse ${
+                      i === 0 ? 'bg-green-400' : i === 1 ? 'bg-blue-400' : 'bg-purple-400'
+                    }`} style={{ animationDelay: `${i * 200}ms` }} />
+                  ))}
+                </div>
+                <span className="text-sm text-slate-300 font-medium">{agents.length} Agents Online</span>
+              </div>
             </div>
-          </div>
-          <div className="flex items-center space-x-4">
-            <Button
-              onClick={() => setIsChatOpen(true)}
-              className="bg-primary hover:bg-blue-600 text-primary-foreground"
-              data-testid="button-open-chat"
-            >
-              <i className="fas fa-comments mr-2"></i>Chat with Agents
-            </Button>
-            <Button
-              onClick={handleLogout}
-              variant="outline"
-              className="border-border"
-              data-testid="button-logout"
-            >
-              Logout
-            </Button>
-            <div className="w-8 h-8 bg-gradient-to-r from-primary to-green-500 rounded-full"></div>
+            
+            <div className="flex items-center space-x-4">
+              <Button
+                onClick={() => setIsChatOpen(true)}
+                className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg transform hover:scale-105 transition-all duration-300"
+                data-testid="button-open-chat"
+              >
+                <i className="fas fa-brain mr-2"></i>Neural Link
+              </Button>
+              <Button
+                onClick={handleLogout}
+                variant="outline"
+                className="border-slate-700 bg-slate-800/50 hover:bg-slate-700 text-slate-300 px-4 py-3 rounded-xl"
+                data-testid="button-logout"
+              >
+                <i className="fas fa-power-off mr-2"></i>Exit
+              </Button>
+              <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl border-2 border-slate-700"></div>
+            </div>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-6 py-8">
+      <main className="relative z-10 max-w-7xl mx-auto px-6 py-12">
         {/* Idea Input Section */}
         <div className="mb-8">
           <IdeaInput />
@@ -144,11 +169,11 @@ export default function Dashboard() {
 
         {/* MVP Builder Interface */}
         <div className="mb-8">
-          <MVPBuilder ideas={ideas} />
+          <MVPBuilder ideas={ideas as Array<{ id: string; title: string; description: string }> | undefined} />
         </div>
 
         {/* Recent Activity */}
-        <RecentActivity activities={recentActivities} isLoading={activitiesLoading} />
+        <RecentActivity activities={recentActivities as any[]} isLoading={activitiesLoading} />
       </main>
 
       {/* Chat Interface Overlay */}
