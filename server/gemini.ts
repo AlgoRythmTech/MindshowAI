@@ -49,7 +49,12 @@ export async function callGeminiAgent(
                 }
               }
             },
-            result: { type: "object" }
+            result: {
+              type: "object",
+              properties: {
+                data: { type: "string" }
+              }
+            }
           },
           required: ["message"]
         }

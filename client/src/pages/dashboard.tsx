@@ -98,7 +98,7 @@ export default function Dashboard() {
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse delay-1000" />
       </div>
-      
+
       {/* Header */}
       <header className="relative z-50 border-b border-slate-800 bg-slate-900/80 backdrop-blur-xl sticky top-0">
         <div className="max-w-7xl mx-auto px-6 py-6">
@@ -126,7 +126,7 @@ export default function Dashboard() {
                 <span className="text-sm text-slate-300 font-medium">{agents.length} Agents Online</span>
               </div>
             </div>
-            
+
             <div className="flex items-center space-x-4">
               <Button
                 onClick={() => setIsChatOpen(true)}
@@ -135,7 +135,7 @@ export default function Dashboard() {
               >
                 <i className="fas fa-brain mr-2"></i>Neural Link
               </Button>
-              
+
               {/* Individual Agent Chats */}
               <div className="relative group">
                 <Button
@@ -146,7 +146,7 @@ export default function Dashboard() {
                   <i className="fas fa-users mr-2"></i>Agent Chats
                   <i className="fas fa-chevron-down ml-2 text-xs"></i>
                 </Button>
-                
+
                 {/* Dropdown Menu */}
                 <div className="absolute right-0 top-full mt-2 w-64 bg-slate-800 border border-slate-700 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
                   <div className="p-2">
@@ -168,7 +168,7 @@ export default function Dashboard() {
                   </div>
                 </div>
               </div>
-              
+
               <Button
                 onClick={handleLogout}
                 variant="outline"
@@ -188,13 +188,6 @@ export default function Dashboard() {
         {/* Idea Input Section */}
         <div className="mb-8">
           <IdeaInput />
-        </div>
-
-        {/* Agent Overview Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
-          {agents.map((agent) => (
-            <AgentCard key={agent.type} {...agent} />
-          ))}
         </div>
 
         {/* Agent Collaboration Flow */}
