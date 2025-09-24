@@ -208,22 +208,27 @@ export default function ChatInterface({ onClose }: ChatInterfaceProps) {
                 {(messages as ChatMessage[])?.map((msg: ChatMessage) => (
                   <div key={msg.id} className={`flex items-start space-x-3 ${!msg.agentType ? 'justify-end' : ''}`}>
                     {msg.agentType && (
-                      <div className={`w-8 h-8 bg-${getAgentColor(msg.agentType)} rounded-full flex items-center justify-center flex-shrink-0`}>
+                      <div className={`w-10 h-10 bg-${getAgentColor(msg.agentType)} rounded-full flex items-center justify-center flex-shrink-0`}>
                         <i className={`${getAgentIcon(msg.agentType)} text-white text-sm`}></i>
                       </div>
                     )}
                     
-                    <div className="flex-1 max-w-xs">
+                    <div className="flex-1 max-w-2xl">
                       <Card className={msg.agentType ? `bg-${getAgentColor(msg.agentType)}/20 border border-${getAgentColor(msg.agentType)}/30` : 'bg-primary'}>
-                        <CardContent className="p-3">
+                        <CardContent className="p-4">
                           {msg.agentType && (
-                            <p className={`font-medium text-sm mb-1 text-${getAgentColor(msg.agentType)} capitalize`}>
-                              {msg.agentType.replace('-', ' ')} Agent
-                            </p>
+                            <div className="flex items-center space-x-2 mb-2">
+                              <p className={`font-bold text-${getAgentColor(msg.agentType)} capitalize`}>
+                                {msg.agentType.replace('-', ' ')} Agent
+                              </p>
+                              <div className={`w-2 h-2 bg-${getAgentColor(msg.agentType)} rounded-full animate-pulse`}></div>
+                            </div>
                           )}
-                          <p className={`text-sm ${!msg.agentType ? 'text-primary-foreground' : ''}`}>
-                            {msg.message}
-                          </p>
+                          <div className={`${!msg.agentType ? 'text-primary-foreground' : 'text-slate-200'}`}>
+                            {msg.message.split('\n').map((line, index) => (
+                              <p key={index} className="mb-2 leading-relaxed">{line}</p>
+                            ))}
+                          </div>
                           {renderThinkingProcess(msg.thinking || null)}
                         </CardContent>
                       </Card>

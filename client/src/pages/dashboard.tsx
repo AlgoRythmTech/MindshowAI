@@ -4,6 +4,7 @@ import AgentCard from "@/components/AgentCard";
 import ChatInterface from "@/components/ChatInterface";
 import IdeaInput from "@/components/IdeaInput";
 import MVPBuilder from "@/components/MVPBuilder";
+import FullStackBuilder from "@/components/FullStackBuilder";
 import AgentCollaboration from "@/components/AgentCollaboration";
 import RecentActivity from "@/components/RecentActivity";
 import { Button } from "@/components/ui/button";
@@ -134,6 +135,40 @@ export default function Dashboard() {
               >
                 <i className="fas fa-brain mr-2"></i>Neural Link
               </Button>
+              
+              {/* Individual Agent Chats */}
+              <div className="relative group">
+                <Button
+                  variant="outline"
+                  className="border-slate-700 bg-slate-800/50 hover:bg-slate-700 text-slate-300 px-4 py-3 rounded-xl"
+                  data-testid="button-agent-chats"
+                >
+                  <i className="fas fa-users mr-2"></i>Agent Chats
+                  <i className="fas fa-chevron-down ml-2 text-xs"></i>
+                </Button>
+                
+                {/* Dropdown Menu */}
+                <div className="absolute right-0 top-full mt-2 w-64 bg-slate-800 border border-slate-700 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                  <div className="p-2">
+                    {agents.map((agent) => (
+                      <button
+                        key={agent.type}
+                        onClick={() => setIsChatOpen(true)}
+                        className={`w-full flex items-center space-x-3 p-3 rounded-lg hover:bg-${agent.color}/20 transition-colors text-left`}
+                      >
+                        <div className={`w-8 h-8 bg-${agent.color} rounded-lg flex items-center justify-center`}>
+                          <i className={`${agent.icon} text-white text-sm`}></i>
+                        </div>
+                        <div>
+                          <p className="font-medium text-white text-sm">{agent.name}</p>
+                          <p className="text-xs text-slate-400">{agent.description.substring(0, 30)}...</p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              
               <Button
                 onClick={handleLogout}
                 variant="outline"
@@ -170,6 +205,11 @@ export default function Dashboard() {
         {/* MVP Builder Interface */}
         <div className="mb-8">
           <MVPBuilder ideas={ideas as Array<{ id: string; title: string; description: string }> | undefined} />
+        </div>
+
+        {/* Full-Stack App Builder */}
+        <div className="mb-8">
+          <FullStackBuilder />
         </div>
 
         {/* Recent Activity */}

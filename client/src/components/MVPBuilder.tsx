@@ -23,14 +23,18 @@ export default function MVPBuilder({ ideas }: MVPBuilderProps) {
       return response.json();
     },
     onSuccess: (data) => {
-      setGeneratedCode(data.code || data.result?.code || "// Code generation completed");
+      console.log("Code generation response:", data);
+      const code = data.code || data.result?.code || data.agentResponse?.result?.code || 
+                   data.agentResponse?.message || "// Code generation completed - check console for details";
+      setGeneratedCode(code);
       setIsGenerating(false);
       toast({
         title: "Code Generated!",
         description: "Tech Lead Agent has generated your MVP code.",
       });
     },
-    onError: () => {
+    onError: (error) => {
+      console.error("Code generation error:", error);
       setIsGenerating(false);
       toast({
         title: "Generation Failed",
@@ -143,8 +147,19 @@ export default App;`;
                   )}
                 </div>
               </div>
-              <div className="code-block rounded-lg p-4 text-sm max-h-96 overflow-y-auto" data-testid="container-generated-code">
-                <pre className="text-xs">
+              <div className="bg-slate-900 border border-slate-700 rounded-lg p-4 text-sm max-h-96 overflow-y-auto" data-testid="container-generated-code">
+                <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-700">
+                  <span className="text-xs text-slate-400 font-mono">Generated Code</span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => navigator.clipboard.writeText(sampleCode)}
+                    className="text-slate-400 hover:text-white px-2 py-1"
+                  >
+                    <i className="fas fa-copy text-xs"></i>
+                  </Button>
+                </div>
+                <pre className="text-xs text-slate-200 font-mono leading-relaxed whitespace-pre-wrap">
                   <code>{sampleCode}</code>
                 </pre>
               </div>

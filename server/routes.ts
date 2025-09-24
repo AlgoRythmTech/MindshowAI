@@ -46,12 +46,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const ideaData = insertIdeaSchema.parse(req.body);
-      
+
       const idea = await storage.createIdea(userId, ideaData);
-      
+
       // Start analysis process
       const analysis = await analyzeIdea(ideaData.description);
-      
+
       // Create initial agent activity
       await storage.createAgentActivity({
         ideaId: idea.id,
@@ -118,10 +118,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const messageData = insertChatMessageSchema.parse(req.body);
-      
+
       // Save user message
       const userMessage = await storage.createChatMessage(userId, messageData);
-      
+
       // Determine which agent should respond
       const message = messageData.message.toLowerCase();
       let agentResponse;
@@ -171,7 +171,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/email/send', isAuthenticated, async (req: any, res) => {
     try {
       const { to, subject, message } = req.body;
-      
+
       const result = await sendEmail({
         to,
         from: 'demo@axiis.ai',
@@ -200,7 +200,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/email/investor', isAuthenticated, async (req: any, res) => {
     try {
       const { email, pitch } = req.body;
-      
+
       const result = await sendInvestorEmail(email, pitch);
 
       await storage.createAgentActivity({
@@ -222,7 +222,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/email/outreach', isAuthenticated, async (req: any, res) => {
     try {
       const { contacts, product } = req.body;
-      
+
       const results = await sendOutreachEmails(contacts, product);
 
       await storage.createAgentActivity({
@@ -245,22 +245,112 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/code/generate', isAuthenticated, async (req: any, res) => {
     try {
       const { specification } = req.body;
-      
-      const response = await techLeadAgent.generateCode(specification);
+
+      const agentResponse = await techLeadAgent.generateCode(specification);
 
       await storage.createAgentActivity({
         ideaId: null,
         agentType: 'tech-lead',
         action: 'generate_code',
         thinking: `Analyzing requirements and generating code...`,
-        result: JSON.stringify(response.result),
+        result: JSON.stringify(agentResponse.result),
         status: 'completed'
       });
 
-      res.json(response);
+      res.json(agentResponse);
     } catch (error) {
       console.error("Error generating code:", error);
       res.status(500).json({ message: "Failed to generate code" });
+    }
+  });
+
+  // Full-stack app builder endpoint
+  app.post('/api/app/build', isAuthenticated, async (req: any, res) => {
+    try {
+      const { name, description, features, techStack } = req.body;
+
+      // Generate comprehensive app using orchestrator
+      const appSpec = `Build a complete ${techStack} application called "${name}".
+
+Description: ${description}
+
+Features required:
+${features.map((f: string) => `- ${f}`).join('\n')}
+
+Tech Stack: ${techStack}
+
+Please generate:
+1. Complete file structure
+2. Frontend components
+3. Backend API routes
+4. Database schema
+5. Configuration files
+6. Documentation`;
+
+      const orchestratorResponse = await orchestrator.processRequest(appSpec);
+
+      // Get tech lead to generate actual code files
+      const codeResponse = await techLeadAgent.generateCode(`Create a complete ${techStack} application with the following structure: ${appSpec}`);
+
+      // Generate multiple files
+      const files: Record<string, string> = {
+        'README.md': `# ${name}\n\n${description}\n\n## Features\n${features.map((f: string) => `- ${f}`).join('\n')}\n\n## Tech Stack\n- ${techStack}\n\n## Setup Instructions\n1. npm install\n2. npm run dev`,
+        'package.json': JSON.stringify({
+          name: name.toLowerCase().replace(/\s+/g, '-'),
+          version: '1.0.0',
+          description,
+          main: 'index.js',
+          scripts: {
+            dev: 'npm run dev',
+            build: 'npm run build',
+            start: 'npm start'
+          },
+          dependencies: {
+            react: '^18.0.0',
+            'react-dom': '^18.0.0',
+            express: '^4.18.0'
+          }
+        }, null, 2),
+        'src/App.jsx': codeResponse.code || codeResponse.result?.code || `import React from 'react';\n\nfunction App() {\n  return (\n    <div className="min-h-screen bg-gray-100">\n      <h1 className="text-3xl font-bold text-center py-8">${name}</h1>\n      <p className="text-center text-gray-600">${description}</p>\n    </div>\n  );\n}\n\nexport default App;`,
+        'server/index.js': `const express = require('express');\nconst app = express();\nconst PORT = process.env.PORT || 5000;\n\napp.use(express.json());\n\napp.get('/api/health', (req, res) => {\n  res.json({ message: '${name} API is running!' });\n});\n\napp.listen(PORT, () => {\n  console.log(\`Server running on port \${PORT}\`);\n});`
+      };
+
+      const buildPlan = `🚀 ${name} Build Plan
+
+1. **Project Structure**
+   - Frontend: ${techStack} application
+   - Backend: Express.js API server
+   - Database: Ready for integration
+
+2. **Generated Files**
+   - README.md: Project documentation
+   - package.json: Dependencies and scripts
+   - src/App.jsx: Main React component
+   - server/index.js: Express server
+
+3. **Features Implementation**
+${features.map((f: string, i: number) => `   ${i + 1}. ${f}`).join('\n')}
+
+4. **Next Steps**
+   - Review generated code
+   - Install dependencies: npm install
+   - Start development: npm run dev
+   - Customize features as needed
+
+Agent Coordination:
+- Orchestrator: ${orchestratorResponse.message.substring(0, 100)}...
+- Tech Lead: Generated core application structure
+- Ready for deployment on Replit!`;
+
+      res.json({
+        files,
+        plan: buildPlan,
+        orchestratorResponse,
+        codeResponse
+      });
+    } catch (error) {
+      console.error("Error building app:", error);
+      res.status(500).json({ message: "Failed to build app" });
     }
   });
 
@@ -280,7 +370,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { ideaId } = req.params;
       const { code, preview, techStack } = req.body;
-      
+
       const mvp = await storage.createMVP(ideaId, code, preview, techStack);
 
       await storage.createAgentActivity({
@@ -310,7 +400,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     ws.on('message', async (data) => {
       try {
         const message = JSON.parse(data.toString());
-        
+
         if (message.type === 'agent_request') {
           // Process agent request and send thinking process
           ws.send(JSON.stringify({
