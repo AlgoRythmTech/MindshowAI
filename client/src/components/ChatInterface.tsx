@@ -113,26 +113,7 @@ export default function ChatInterface({ onClose }: ChatInterfaceProps) {
     return colors[agentType || 'orchestrator'];
   };
 
-  const renderThinkingProcess = (thinking: string | null) => {
-    if (!thinking) return null;
-    
-    try {
-      const thinkingData = JSON.parse(thinking);
-      return (
-        <div className="mt-2 space-y-1">
-          {thinkingData.map((step: any, index: number) => (
-            <div key={index} className="text-xs flex items-center space-x-2">
-              <i className={`fas fa-${step.status === 'completed' ? 'check' : step.status === 'failed' ? 'times' : 'spinner fa-spin'} ${step.status === 'completed' ? 'text-green-400' : step.status === 'failed' ? 'text-red-400' : 'text-yellow-400'}`}></i>
-              <span>{step.step}</span>
-              {step.details && <span className="text-muted-foreground">- {step.details}</span>}
-            </div>
-          ))}
-        </div>
-      );
-    } catch {
-      return null;
-    }
-  };
+  
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -229,7 +210,6 @@ export default function ChatInterface({ onClose }: ChatInterfaceProps) {
                               <p key={index} className="mb-2 leading-relaxed">{line}</p>
                             ))}
                           </div>
-                          {renderThinkingProcess(msg.thinking || null)}
                         </CardContent>
                       </Card>
                     </div>

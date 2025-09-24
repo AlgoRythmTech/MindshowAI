@@ -54,7 +54,7 @@ export default function RecentActivity({ activities, isLoading }: RecentActivity
       market_research: 'completed market research',
       strategy_analysis: 'completed strategy analysis',
     };
-    
+
     return actionMap[action] || action.replace(/_/g, ' ');
   };
 
@@ -102,7 +102,7 @@ export default function RecentActivity({ activities, isLoading }: RecentActivity
           <i className="fas fa-clock text-primary mr-2"></i>
           Recent Agent Activity
         </h2>
-        
+
         <div className="space-y-4">
           {activities && activities.length > 0 ? (
             activities.map((activity) => (
@@ -114,7 +114,7 @@ export default function RecentActivity({ activities, isLoading }: RecentActivity
                 <div className={`w-8 h-8 bg-${getAgentColor(activity.agentType)} rounded-full flex items-center justify-center`}>
                   <i className={`${getAgentIcon(activity.agentType)} text-white text-sm`}></i>
                 </div>
-                
+
                 <div className="flex-1">
                   <p className="font-medium capitalize" data-testid={`activity-text-${activity.id}`}>
                     {activity.agentType.replace('-', ' ')} Agent {formatAction(activity.action, activity.agentType)}
@@ -123,7 +123,7 @@ export default function RecentActivity({ activities, isLoading }: RecentActivity
                     {formatDistanceToNow(new Date(activity.createdAt), { addSuffix: true })}
                   </p>
                 </div>
-                
+
                 <div className={getStatusIcon(activity.status)} data-testid={`activity-status-${activity.id}`}>
                 </div>
               </div>

@@ -111,23 +111,12 @@ export default function AgentCard({ name, type, description, icon, color, status
             </div>
           </div>
         </div>
-        
+
         <p className="text-sm text-slate-300 mb-6 leading-relaxed" data-testid={`text-agent-description-${type}`}>
           {description}
         </p>
+
         
-        <div className={`bg-${color}/10 border border-${color}/30 rounded-xl p-4 group-hover:bg-${color}/20 transition-colors duration-300`}>
-          <div className="flex items-center space-x-3">
-            <div className="flex space-x-1">
-              {[...Array(3)].map((_, i) => (
-                <div key={i} className={`w-1.5 h-1.5 bg-${color} rounded-full animate-pulse`} style={{ animationDelay: `${i * 200}ms` }} />
-              ))}
-            </div>
-            <span className={`text-sm text-${color} font-medium`} data-testid={`text-agent-thinking-${type}`}>
-              {currentMessage}
-            </span>
-          </div>
-        </div>
       </CardContent>
     </Card>
   );
